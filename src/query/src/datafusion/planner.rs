@@ -89,7 +89,7 @@ impl DfContextProviderAdapter {
             .collect();
 
         let mut expr_planners = SessionStateDefaults::default_expr_planners();
-        expr_planners.insert(0, Arc::new(JsonExprPlanner));
+        expr_planners.push(Arc::new(JsonExprPlanner));
 
         Ok(Self {
             engine_state,
